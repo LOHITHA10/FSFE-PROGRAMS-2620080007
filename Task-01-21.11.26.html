@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Theme Management</title>
+    <style>
+        :root {
+            --bg-color: white;
+            --text-color: black;
+            --box-color: lightblue;
+            --button-color: steelblue;
+        }
+
+        body.dark {
+            --bg-color: #1e1e1e;
+            --text-color: white;
+            --box-color: #3a5f7a;
+            --button-color: #6fa8c9;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        .box {
+            background-color: var(--box-color);
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: var(--button-color);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Theme Management Using CSS Variables</h2>
+
+    <div class="box">This box follows the theme</div>
+
+    <button onclick="toggleTheme()">Toggle Theme</button>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+</body>
+</html>

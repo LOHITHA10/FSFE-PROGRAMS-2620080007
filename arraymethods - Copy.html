@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <script>
+    let numbers = [1, 2, 3, 4, 5];
+    document.write("Original values are " + numbers + "<br><br>");
+
+    // map: creates a new array by applying a function to every element
+    let n1 = numbers.map(a => a + 2);
+    document.write("Map values are " + n1 + "<br><br>");
+
+    // filter: keeps only the elements that satisfy the condition
+    let n2 = numbers.filter(a => a > 2);
+    document.write("Filter values are " + n2 + "<br><br>");
+
+    // reduce: combines all elements into one value (here, the product)
+    let n3 = numbers.reduce((acc, a) => acc * a, 1);
+    document.write("Product value is " + n3 + "<br><br>");
+  </script>
+</body>
+</html>

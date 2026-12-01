@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS calc() Demo</title>
+    <style>
+        .container {
+            width: 400px;
+            border: 2px solid black;
+            padding: 20px;
+        }
+        .box {
+            height: 100px;
+            background-color: lightblue;
+            width: calc(100% - 40px); /* 100% of the container minus 40px */
+        }
+    </style>
+</head>
+<body>
+    <h3>CSS calc() Example</h3>
+    <div class="container">
+        <div class="box"></div>
+    </div>
+</body>
+</html>
