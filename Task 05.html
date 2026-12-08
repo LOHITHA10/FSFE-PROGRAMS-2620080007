@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Skill Registration</title>
+<style>
+  body{font-family:Arial;max-width:500px;margin:auto;padding:10px}
+  h1{background:#06113c;color:#fff;text-align:center;padding:20px;font-size:22px}
+  b{color:red}
+  .in{width:100%;padding:8px;box-sizing:border-box}
+  .box{display:inline-block;border:1px solid gray;padding:8px;margin:2px}
+  button{background:blue;color:#fff;border:0;padding:8px 18px}
+  .grey{background:gray}
+</style>
+</head>
+<body>
+<h1>Student Skill Registration</h1>
+<form id="form">
+  <p>Name <b>*</b></p><input class="in" name="n" required>
+  <p>Roll No <b>*</b></p><input class="in" name="roll" required>
+  <p>Email <b>*</b></p><input class="in" name="email" type="email" required>
+  <p>Course <b>*</b></p>
+  <select class="in" name="course" required>
+    <option value="">Select</option>
+    <option>B.Tech CSE</option>
+    <option>B.Tech ECE</option>
+    <option>B.Tech IT</option>
+  </select>
+  <p>Skills <b>*</b></p>
+  <label class="box">HTML <input type="checkbox" name="skill" value="HTML"></label>
+  <label class="box">CSS <input type="checkbox" name="skill" value="CSS"></label>
+  <label class="box">JavaScript <input type="checkbox" name="skill" value="JavaScript"></label>
+  <br><br>
+  <button>Register</button>
+  <button type="reset" class="grey">Clear</button>
+</form>
+<hr>
+<h2>Registered Students</h2>
+<div id="list"></div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function save() {
+  localStorage.setItem("students", JSON.stringify(students));
+  list.innerHTML = "";
+  students.forEach((s, i) => {
+    const p = document.createElement("p");
+    p.textContent = "👤 " + s + " ";
+    const btn = document.createElement("button");
+    btn.textContent = "Remove";
+    btn.className = "grey";
+    btn.onclick = () => { students.splice(i, 1); save(); };
+    p.append(btn);
+    list.append(p);
+  });
+}
+
+form.onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(form);
+  const skills = d.getAll("skill");
+  if (!skills.length) return alert("Select at least one skill");
+  students.push([d.get("n"), d.get("roll"), d.get("email"), d.get("course"), skills.join(" & ")].join(" | "));
+  save();
+  form.reset();
+};
+
+save();
+</script>
+</body>
+</html>

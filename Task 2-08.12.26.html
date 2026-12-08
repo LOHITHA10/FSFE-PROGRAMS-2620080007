@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill Calculator</title>
+</head>
+<body>
+
+<h2>Bill Calculator</h2>
+
+<script>
+    let price = parseFloat(prompt("Enter Price:"));
+    let quantity = parseInt(prompt("Enter Quantity:"));
+    let amount = price * quantity;
+    let discount = 0;
+
+    if (amount > 3000) {
+        discount = amount * 0.20;
+    }
+    else if (amount > 2000) {
+        discount = amount * 0.10;
+    }
+
+    let finalAmount = amount - discount;
+
+    
+    document.write("<h3>Customer Bill</h3>");
+    document.write("Price: " + price + "<br>");
+    document.write("Quantity: " + quantity + "<br>");
+    document.write("Amount: " + amount + "<br>");
+    document.write("Discount: " + discount + "<br>");
+    document.write("<h3>Final Amount: " + finalAmount + "</h3>");
+
+</script>
+
+</body>
+</html>
